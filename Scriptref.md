@@ -1,24 +1,32 @@
-# RuneScript Scripting Reference
+# RuneScript Scripting Tutorial
+or: RuneScript 101
 
 This document aims to bring new developers up to speed with the basics of writing RuneScript as used by Lost City. Before reading, you are expected to have:
+
+* Decent reading comprehension, go slowly and read each section multiple times if needed
+* Willingness to ask for help if needed, Lost City is learning community and we are here to help
+* Most importantly - a winning attitude! If you get confused, ask a question and come back to the problem later
+
+While not _strictly_ required, having a working development environment set up on your computer would be a great advantage. You will be best able to follow along with the tutorial if you have:
 
 * Lost City's [Server](https://github.com/2004Scape/Server?tab=readme-ov-file#getting-started) set up and running for development on your local machine
   * If you need help with this please visit [#setup-help in Discord](https://discord.com/channels/953326730632904844/1128125019675955270) or [make a post on the forum](https://lostcity.rs/)!
 * Your preferred text editor installed and ready
   * [VS Code](https://code.visualstudio.com/) is recommended only because there is an [extension available](https://marketplace.visualstudio.com/items?itemName=2004scape.runescriptlanguage) for RuneScript syntax highlighting.
-* Decent reading comprehension
-* Willingness to ask for help if needed
-* Most importantly - a winning attitude!
 
-Knowledge of basic programming fundamentals (variables, functions) will help but is by no means required.
+Knowledge of basic programming fundamentals (variables, functions) will also help but is by no means required.
 
 ## Intro
 
 RuneScript files are written as plain text with the extension ![image](https://github.com/user-attachments/assets/bbe5f3cf-3283-4b10-83e2-6db245494f36). RuneScript files are placed under `./data/src/scripts` in the server's source tree and are further organized by various criteria (area, quest, skill, etc).
 
+The Lost City game server is capable of hot-reloading RuneScript files as you change them, meaning you can follow along with this tutorial and see your changes appear in-game in real time!
+
 ## Triggers
 
 RuneScript operates primarily via **triggers**, which describe how and when to execute functions. Triggers will fire when a player interacts with the game world (typically by clicking) and the functions executed by the trigger are responsible for what actions the game engine will take after the player clicks.
+
+Nearly everything a player does in-game will fire some sort of trigger. Likewise almost all RuneScript is written to execute in response to a fired trigger.
 
 Triggers can be placed in any RuneScript file and the order of triggers does not matter, however it still pays to stay organized!
 
@@ -100,7 +108,7 @@ The result looks like:
 
 The important thing to know about procedures is that they **continue execution** of your script after they finish running.
 
-`~chatplayer` in particular will block execution until "Click here to continue" is clicked. Execution of your script will then continue from where it left off. This allows a scriptwriter to trigger additional actions after NPC dialogue ends, for example.
+`~chatplayer` in particular will block execution until "Click here to continue" is clicked. Execution of your script will then continue from where it left off. This allows a scriptwriter to trigger additional actions during/after NPC dialogue, for example.
 
 ### Commands
 
@@ -119,8 +127,10 @@ The `mes` command prints a message to the player's chatbox.
 
 ### Labels
 
-Lables are similar to procedures with one important difference: they **halt execution** of your script after they finish running.
+Lables are similar to procedures with one important difference: they **halt execution** of the calling trigger after they finish running.
 
-By calling a label, you commit to cede control of the player at some point in the near future. Execution of your script will not continue where it left off. Instead, execution begins at the label, and ends when the label ends, without returning to your trigger.
+By calling a label, your trigger relinquishes control of the player. Execution of your script will not continue where it left off. Instead, execution begins at the label, and ends when the label ends, without returning to your trigger.
 
-Labels are mostly useful for chaining well-organized blocks of code together. You will often see one label call another label, which calls a third label, ... and so on.
+Labels are mostly useful for chaining well-organized blocks of code together, using a trigger only as the initial entry point.
+
+You will often see a trigger call a label, which calls a second label, ... and so on.
