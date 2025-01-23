@@ -139,3 +139,11 @@ By calling a label, your trigger relinquishes control of the player. Execution o
 Labels are mostly useful for chaining well-organized blocks of code together, using a trigger only as the initial entry point.
 
 You will often see a trigger call a label, which calls a second label, ... and so on.
+
+## Packaging
+
+_More in-depth on the server's directory structure. Now that the reader might possibly be capable of writing some RuneScript triggers, have them create a new .rs2 file in an appropriate location and add a test interaction._
+
+## Configurations
+
+_Zoom out from RuneScript and touch on configs, explain how they might add/change configurations for NPCs and locs, how to move a npc/loc/obj/seq from the `all.*` files into more appropriate locations_
