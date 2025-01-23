@@ -79,7 +79,7 @@ Now you understand how to set triggers in RuneScript. The syntax is fairly simpl
 
 There are a few more trigger types to go over. These are slightly more complex but will ultimately make your life easier as they allow a scriptwriter to stay organized and avoid code reuse.
 
-Procedures, commands, and labels are simply triggers that have been given names and may be called from within other triggers. Often, parameters will be used to dictate the precise function of a given procedure/label/command.
+Procedures, commands, and labels are simply triggers that have been given names and may be called from within other triggers. Often, parameters will be used to dictate the precise function of a given procedure/command/label.
 
 The intent is for a scriptwriter to utilize procedures/commands/labels _inside_ the scripts and triggers that they are writing.
 
@@ -98,7 +98,7 @@ The result looks like:
 
 ![image](https://github.com/user-attachments/assets/c288db66-8ae9-4c7d-a660-47183dfecc91)
 
-The important thing to know about procedures is that they will **return control to your script** after running.
+The important thing to know about procedures is that they **continue execution** of your script after they finish running.
 
 `~chatplayer` in particular will block execution until "Click here to continue" is clicked. Execution of your script will then continue from where it left off. This allows a scriptwriter to trigger additional actions after NPC dialogue ends, for example.
 
