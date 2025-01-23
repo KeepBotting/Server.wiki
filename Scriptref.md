@@ -1,5 +1,6 @@
 # RuneScript Scripting Tutorial
-or: RuneScript 101
+
+**Disclaimer: this document is being written by a relative noob in an effort to document my findings and iron out any incorrect notions or faulty assumptions. It is not complete and may be (read: _probably is_) egregiously wrong in certain areas. Continue at your own peril!**
 
 This document aims to bring new developers up to speed with the basics of writing RuneScript as used by Lost City. Before reading, you are expected to have:
 
