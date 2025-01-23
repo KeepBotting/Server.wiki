@@ -25,11 +25,12 @@ The Lost City game server is capable of hot-reloading RuneScript files as you ch
 
 ## Triggers
 
-RuneScript operates primarily via **triggers**, which describe how and when to execute functions. Triggers will fire when a player interacts with the game world (typically by clicking) and the functions executed by the trigger are responsible for what actions the game engine will take after the player clicks.
+RuneScript operates primarily via **triggers**, which describe how and when to execute functions. Triggers consist of two parts: the trigger itself, and a subject.
+
+Triggers will fire when a player interacts with the game world (typically by clicking) and the functions executed by the trigger are responsible for what actions the game engine will take after the player clicks.
 
 ![image](https://github.com/user-attachments/assets/245b221f-c517-4c96-8d97-72208a704c23) 
 ![image](https://github.com/user-attachments/assets/a2a11527-3c8d-448d-9326-987e4ab95a81)
-
 
 Nearly everything a player does in-game will fire some sort of trigger. Likewise almost all RuneScript is written to execute in response to a fired trigger.
 
@@ -39,11 +40,11 @@ Triggers can be placed in any RuneScript file and the order of triggers does not
 
 There are several dozen different triggers but they can be divided up into three main types:
 
-* **Specific** triggers fire when the player interacts with a single NPC or loc ID and use the syntax `[trigger,subject]`  
+* **Specific** triggers fire when the player interacts with a single subject, and use the syntax `[trigger,subject]`  
 
-* **Category** triggers fire when the player interacts with any IDs in a particular category. Categories are prefixed with an underscore so the syntax looks like `[trigger,_category]`
+* **Category** triggers fire when the player interacts with any subjects in a particular category. Categories are prefixed with an underscore so the syntax looks like `[trigger,_category]`
 
-* The **global** trigger acts as a fallback and fires if no other triggers exist ("*Nothing interesting happens*"). The global trigger actually uses a category so the syntax is: `[trigger,_]`
+* The **global** trigger acts as a fallback and fires if no other triggers exist for that subject ("*Nothing interesting happens*"). The global trigger actually uses a category so the syntax is `[trigger,_]`
 
 ### Triggers: `op` versus `ap`
 
@@ -56,14 +57,14 @@ In a nutshell `op` triggers are used for interactions within melee distance (one
 
 ### Trigger Naming Convention
 
-Breaking down a bit further, triggers can be categorized by entity type:
-* Player: `opplayer1-5`/`applayer1-5`
-* NPC: `opnpc1-5`/`apnpc1-5`
-* Loc: `oploc1-5`/`aploc1-5`
+Breaking down a bit further, triggers can be categorized by subject type. Different triggers are intended to fire upon interaction with different types of subjects:
+* Player subjects: `opplayer1-5`/`applayer1-5`
+* NPC subjects: `opnpc1-5`/`apnpc1-5`
+* Loc subjects: `oploc1-5`/`aploc1-5`
   * "Loc" (or *location*) is the Jagex term which refers to any interactable (clickable) scenery found in the game.
-* Object on the ground: `opobj`/`apobj`
+* Objects on the ground: `opobj`/`apobj`
   * "Object" refers to items, either on the ground or held in the inventory
-* Object held in the inventory: `opheld1-5`/`opheldu` (held objects cannot be `ap`proached)
+* Objects held in the inventory: `opheld1-5`/`opheldu` (held objects cannot be `ap`proached)
 
 There are more triggers but this gives you an idea of how the naming convention works.
 
