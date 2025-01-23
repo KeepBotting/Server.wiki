@@ -27,6 +27,10 @@ The Lost City game server is capable of hot-reloading RuneScript files as you ch
 
 RuneScript operates primarily via **triggers**, which describe how and when to execute functions. Triggers will fire when a player interacts with the game world (typically by clicking) and the functions executed by the trigger are responsible for what actions the game engine will take after the player clicks.
 
+![image](https://github.com/user-attachments/assets/245b221f-c517-4c96-8d97-72208a704c23) 
+![image](https://github.com/user-attachments/assets/a2a11527-3c8d-448d-9326-987e4ab95a81)
+
+
 Nearly everything a player does in-game will fire some sort of trigger. Likewise almost all RuneScript is written to execute in response to a fired trigger.
 
 Triggers can be placed in any RuneScript file and the order of triggers does not matter, however it still pays to stay organized!
