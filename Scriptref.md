@@ -98,7 +98,7 @@ The result looks like:
 
 ![image](https://github.com/user-attachments/assets/c288db66-8ae9-4c7d-a660-47183dfecc91)
 
-The important thing to know about procedures is that they will **return control to your script** after running. Script execution will continue onward from the point at which the procedure was called.
+The important thing to know about procedures is that they will **return control to your script** after running.
 
 `~chatplayer` in particular will block execution until "Click here to continue" is clicked. Execution of your script will then continue from where it left off. This allows a scriptwriter to trigger additional actions after NPC dialogue ends, for example.
 
